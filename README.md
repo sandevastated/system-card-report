@@ -75,9 +75,9 @@ When the report answers research questions rather than comparing a subject with 
 
 - **Kinds**: empirical or action research (experiments, class studies, surveys, interviews), desk research and literature reviews (with no sources supplied, it gathers them first and keeps a search log), and market or user research (insights tied to evidence and recommendations).
 - **Structure**: a summary page with an abstract and one paragraph per research question, then Introduction, Literature review, Methodology, one findings section per question, Discussion, Limitations, Conclusions, References and Appendix.
-- **Evidence**: n with every result, effect sizes and confidence intervals where the data allows, no causal wording from designs that can't support it, Likert answers as full distributions, themes tables and anonymised participant quotes.
-- **Citations**: APA 7, Harvard, Chicago author-date, IEEE or Vancouver, whichever you or your target journal need (APA 7 if you don't say). The skill cites only sources you supplied or that it opened during the session; anything else is marked `[TBD: source]`.
-- **Journal manuscript**: ask for a manuscript and the skill writes IMRaD in Word through the docx skill, with abstract, keywords, highlights, the end statements journals ask for (ethics, data availability, CRediT, funding, competing interests, AI use) and the reporting checklist that fits the design (APA JARS, CONSORT 2025, PRISMA 2020, STROBE, COREQ or SRQR). Your target journal's Guide for Authors overrides these defaults.
+- **Evidence**: a test, effect size and fallback for each common design (including what to do when two classes start at different levels), n with every result, effect sizes and confidence intervals where the data allows, no causal wording from designs that can't support it, Likert answers as full distributions, themes tables and anonymised participant quotes.
+- **Citations**: APA 7, Harvard, Chicago author-date, IEEE or Vancouver, whichever you or your target journal need (APA 7 if you don't say). The skill cites only sources you supplied or that it opened itself during the session (a search snippet or a research subagent's summary is not enough); anything else is marked `[TBD: source]`.
+- **Journal manuscript** (rules in [`references/manuscript.md`](references/manuscript.md)): ask for a manuscript and the skill writes IMRaD in Word through the docx skill, in APA 7 format by default (title page with running head, heading levels, tables and figures, a masked copy for anonymous review), with abstract, keywords, highlights, the end statements journals ask for (ethics, data availability, CRediT, funding, competing interests, AI use) and the reporting checklist that fits the design (APA JARS, CONSORT 2025, PRISMA 2020, STROBE, COREQ or SRQR). Your target journal's Guide for Authors overrides these defaults. It can also revise a manuscript and draft the reply to reviewers.
 
 Read a fictional 15-page sample in Vietnamese: [docs/sample-research-report.pdf](docs/sample-research-report.pdf), an action research study of two IELTS classes. The organisation, data and sources in it are invented.
 
@@ -112,7 +112,7 @@ python3 scripts/bar_chart.py fig-2-1.json fig-2-1.svg
 }
 ```
 
-Paste the SVG inline inside the HTML `<figure>`; don't use `<img>`, which loses the fonts. For counts, set a whole-number `y_step` so the axis shows no fractional ticks. For a report written with a decimal comma, add `"decimal_mark": ","` (both scripts). The full list of keys is in the docstring at the top of `bar_chart.py`.
+Paste the SVG inline inside the HTML `<figure>`; don't use `<img>`, which loses the fonts. For counts, set a whole-number `y_step` so the axis shows no fractional ticks. For a report written with a decimal comma, add `"decimal_mark": ","` (both scripts). For a figure in a Word document, set `"width": 320` (default 480): the chart is narrower, so its labels come out larger once it is scaled to the page. The full list of keys is in the docstring at the top of `bar_chart.py`.
 
 **Draw other chart types:**
 
@@ -136,7 +136,8 @@ Any type can add a dashed reference line (`"ref_line"`). [`references/charts.md`
 ```
 SKILL.md                          instructions for Claude: the 8 steps, conflict rules, variants
 references/structure-and-voice.md report skeleton, summary pattern, numbering, captions, voice, checklist
-references/research.md            research mode and journal manuscripts: skeleton, methods, statistics, quotes, citations
+references/research.md            research mode: skeleton, methods, statistics, quotes, citations
+references/manuscript.md          journal manuscripts: build steps, APA format, charts as PNG, statements, checklists, replies to reviewers
 assets/template.html              all the CSS plus one example of each component (cover, table, figure, transcript, quote, footnote, references)
 scripts/build_pdf.py              HTML → PDF, fills in TOC page numbers
 references/charts.md              which chart type fits which data, and the chart style rules

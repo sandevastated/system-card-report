@@ -14,6 +14,7 @@ spec.json:
   "columns": 3,                               # panels per row
   "decimals": 2,
   "decimal_mark": ",",                        # optional; "," for a decimal comma (default ".")
+  "width": 480,                               # optional SVG width; smaller (e.g. 320) = larger labels on a Word page
   "panels": [
     {"title": "Fraud", "values": [1.12, 1.09, 1.10], "errors": [0.02, 0.02, 0.03],
      "y_min": 1.0, "y_max": 1.15,             # y range optional (default 0 .. 1.15*max)
@@ -127,7 +128,7 @@ def main():
     colors = spec.get("colors") or PALETTE
     cols = max(1, min(spec.get("columns", 3), len(spec["panels"])))
     rows = math.ceil(len(spec["panels"]) / cols)
-    W = 480
+    W = spec.get("width", 480)
     pw, ph = W / cols, 140 if cols > 1 else 230
     head = 0
     s = []

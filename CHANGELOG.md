@@ -13,6 +13,10 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - A hard floor on citations: only sources the user supplied or that were opened in the session; anything else is marked `[TBD: source]`.
 - Template: an optional authors line on the cover, participant quote blocks and a reference list with hanging indent.
 - `"decimal_mark": ","` in `bar_chart.py` and `chart.py`, so charts in Vietnamese and other decimal-comma reports match the text.
+- `"width"` in `bar_chart.py` and `chart.py` (default 480): a narrower chart, such as 320, keeps labels at 8 pt or more when the figure is scaled to a Word page.
+- `references/manuscript.md`: the journal manuscript in its own file, as steps M1–M6 (outline, draft, chart PNGs, build, page check, report), with APA 7 defaults (title page with running head, heading levels 1–5, tables, figures, notes), a masked copy for anonymous review, a 6,000–8,000-word default length when no journal is named, a tested Chrome command that turns each SVG into a 3× PNG with the report's font, and revisions with a reply to reviewers.
+- Research statistics: a design → test → effect size → fallback table, a baseline-equivalence rule for two classes that start at different levels, complete-case analysis for missing scores, scale reliability, and coder agreement.
+- Citations: what counts as an opened or supplied source (a search snippet or a subagent summary does not), secondary citations, reference examples in every supported style, and how to write and sort Vietnamese names.
 - A fictional sample research report in Vietnamese: `docs/sample-research-report.pdf`.
 
 ### Fixed

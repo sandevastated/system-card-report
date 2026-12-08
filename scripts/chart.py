@@ -12,6 +12,7 @@ Keys every type shares:
   "series":   entity names, in the report's FIXED order; "colors" optional (same palette as bar_chart.py)
   "y_label", "x_label", "decimals", "columns" (panels per row)
   "decimal_mark": "," for reports written with a decimal comma (default ".")
+  "width": SVG width in px (default 480); smaller (e.g. 320) makes labels larger once the image is scaled to a page
   "ref_line": {"value": 4, "label": "Neutral"}   dashed horizontal line (bars, stacked, line)
   "panels":   list of panels; each may set "title", "y_min", "y_max", "y_step" ("x_min"/"x_max" for line)
 
@@ -443,8 +444,9 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     spec = json.load(open(sys.argv[1], encoding="utf-8"))
-    global DEC_MARK
+    global DEC_MARK, W
     DEC_MARK = spec.get("decimal_mark", ".")
+    W = spec.get("width", 480)
     kind = spec.get("type", "bars")
     series = spec["series"]
     colors = spec.get("colors") or PALETTE
