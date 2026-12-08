@@ -13,6 +13,7 @@ spec.json:
   "y_label": "Score (↓ better)",              # put the direction in the label
   "columns": 3,                               # panels per row
   "decimals": 2,
+  "decimal_mark": ",",                        # optional; "," for a decimal comma (default ".")
   "panels": [
     {"title": "Fraud", "values": [1.12, 1.09, 1.10], "errors": [0.02, 0.02, 0.03],
      "y_min": 1.0, "y_max": 1.15,             # y range optional (default 0 .. 1.15*max)
@@ -40,8 +41,11 @@ def nice_ticks(lo, hi, n=5):
     return out, step
 
 
+DEC_MARK = "."  # set from the spec's "decimal_mark" ("," for Vietnamese, French, German…)
+
+
 def fmt(v, d):
-    return f"{v:.{d}f}"
+    return f"{v:.{d}f}".replace(".", DEC_MARK)
 
 
 def panel(p, x0, y0, w, h, colors, y_label, decimals, show_ylabel, title_rows=1):
@@ -117,6 +121,8 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     spec = json.load(open(sys.argv[1], encoding="utf-8"))
+    global DEC_MARK
+    DEC_MARK = spec.get("decimal_mark", ".")
     series = spec["series"]
     colors = spec.get("colors") or PALETTE
     cols = max(1, min(spec.get("columns", 3), len(spec["panels"])))

@@ -6,7 +6,7 @@
 ![Python 3](https://img.shields.io/badge/python-3-3776ab?logo=python&logoColor=white)
 ![Output: PDF](https://img.shields.io/badge/output-PDF-555)
 
-A [Claude Code](https://claude.com/claude-code) skill that writes and renders long, formal evaluation reports in the style of the "System Card" PDFs that Anthropic publishes. You bring the data and findings; the skill turns them into a PDF with:
+A [Claude Code](https://claude.com/claude-code) skill that writes and renders long, formal evaluation and research reports in the style of the "System Card" PDFs that Anthropic publishes. You bring the data, findings or sources; the skill turns them into a PDF with:
 
 - a cover, an executive summary, and a table of contents with real page numbers
 - decimal-numbered sections (1, 1.1, 1.1.1)
@@ -14,6 +14,7 @@ A [Claude Code](https://claude.com/claude-code) skill that writes and renders lo
 - small-multiple bar charts, with one fixed colour per entity across the whole report
 - figure captions such as `[Figure X.Y.A]` that open with a bold takeaway sentence
 - a calibrated voice ("we believe"), plus separate limitations and conclusions
+- in research mode: research questions, a methodology section, citations and a reference list in the style you choose, or a journal manuscript in Word (see [Research reports](#research-reports))
 
 ![Cover, executive summary and two results pages from the sample report](docs/preview.png)
 
@@ -23,7 +24,7 @@ This repository is not affiliated with Anthropic. The skill borrows the layout o
 
 ## When the skill runs
 
-Claude uses the skill when you ask for a report "like a system card", an evaluation report, a model or product card, a benchmark report, a risk or safety assessment, or a review that compares two or more evaluation areas against a baseline. Vietnamese requests such as "giống system card", "format báo cáo như Anthropic" or "báo cáo đánh giá" trigger it too.
+Claude uses the skill when you ask for a report "like a system card", an evaluation report, a model or product card, a benchmark report, a risk or safety assessment, or a review that compares two or more evaluation areas against a baseline. It also runs for research reports: experiments and action research, surveys and interviews, literature reviews, market or user research, and journal manuscripts. Vietnamese requests such as "giống system card", "format báo cáo như Anthropic", "báo cáo đánh giá", "báo cáo nghiên cứu" or "bài nộp tạp chí" trigger it too.
 
 It is not meant for short memos, one-page reviews, status updates, slide decks, dashboards, or scoring a draft.
 
@@ -68,6 +69,18 @@ Reports are saved to `report/` in the working folder. If that folder holds the s
 
 Reports estimated under 8 pages use a short variant without the TOC and appendix. If you want Word or Google Docs, the skill keeps the same structure and hands file creation to the docx or docs skill.
 
+## Research reports
+
+When the report answers research questions rather than comparing a subject with a baseline, the skill switches to research mode (rules in [`references/research.md`](references/research.md)):
+
+- **Kinds**: empirical or action research (experiments, class studies, surveys, interviews), desk research and literature reviews (with no sources supplied, it gathers them first and keeps a search log), and market or user research (insights tied to evidence and recommendations).
+- **Structure**: a summary page with an abstract and one paragraph per research question, then Introduction, Literature review, Methodology, one findings section per question, Discussion, Limitations, Conclusions, References and Appendix.
+- **Evidence**: n with every result, effect sizes and confidence intervals where the data allows, no causal wording from designs that can't support it, Likert answers as full distributions, themes tables and anonymised participant quotes.
+- **Citations**: APA 7, Harvard, Chicago author-date, IEEE or Vancouver, whichever you or your target journal need (APA 7 if you don't say). The skill cites only sources you supplied or that it opened during the session; anything else is marked `[TBD: source]`.
+- **Journal manuscript**: ask for a manuscript and the skill writes IMRaD in Word through the docx skill, with abstract, keywords, highlights, the end statements journals ask for (ethics, data availability, CRediT, funding, competing interests, AI use) and the reporting checklist that fits the design (APA JARS, CONSORT 2025, PRISMA 2020, STROBE, COREQ or SRQR). Your target journal's Guide for Authors overrides these defaults.
+
+Read a fictional 15-page sample in Vietnamese: [docs/sample-research-report.pdf](docs/sample-research-report.pdf), an action research study of two IELTS classes. The organisation, data and sources in it are invented.
+
 ## Using the scripts on their own
 
 The scripts run without Claude.
@@ -99,7 +112,7 @@ python3 scripts/bar_chart.py fig-2-1.json fig-2-1.svg
 }
 ```
 
-Paste the SVG inline inside the HTML `<figure>`; don't use `<img>`, which loses the fonts. For counts, set a whole-number `y_step` so the axis shows no fractional ticks. The full list of keys is in the docstring at the top of `bar_chart.py`.
+Paste the SVG inline inside the HTML `<figure>`; don't use `<img>`, which loses the fonts. For counts, set a whole-number `y_step` so the axis shows no fractional ticks. For a report written with a decimal comma, add `"decimal_mark": ","` (both scripts). The full list of keys is in the docstring at the top of `bar_chart.py`.
 
 **Draw other chart types:**
 
@@ -123,7 +136,8 @@ Any type can add a dashed reference line (`"ref_line"`). [`references/charts.md`
 ```
 SKILL.md                          instructions for Claude: the 8 steps, conflict rules, variants
 references/structure-and-voice.md report skeleton, summary pattern, numbering, captions, voice, checklist
-assets/template.html              all the CSS plus one example of each component (cover, table, figure, transcript, footnote)
+references/research.md            research mode and journal manuscripts: skeleton, methods, statistics, quotes, citations
+assets/template.html              all the CSS plus one example of each component (cover, table, figure, transcript, quote, footnote, references)
 scripts/build_pdf.py              HTML → PDF, fills in TOC page numbers
 references/charts.md              which chart type fits which data, and the chart style rules
 scripts/bar_chart.py              JSON → SVG bar chart

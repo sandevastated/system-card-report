@@ -4,6 +4,21 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-08
+
+### Added
+
+- Research mode: reports that answer research questions with a method, for empirical and action research, desk research and literature reviews, and market or user research. `references/research.md` gives the skeleton (summary with abstract, methodology, one section per research question, discussion, limitations, references), how to report statistics, qualitative themes and quotes, and citations in APA 7, Harvard, Chicago author-date, IEEE or Vancouver, chosen by the user or the target journal.
+- Journal manuscript variant: IMRaD in Word through the docx skill, with abstract, keywords, highlights, end statements (ethics, data availability, CRediT, funding, competing interests, AI use) and the reporting guideline that fits the design (APA JARS, CONSORT 2025, PRISMA 2020, STROBE, COREQ, SRQR). The target journal's Guide for Authors overrides the defaults.
+- A hard floor on citations: only sources the user supplied or that were opened in the session; anything else is marked `[TBD: source]`.
+- Template: an optional authors line on the cover, participant quote blocks and a reference list with hanging indent.
+- `"decimal_mark": ","` in `bar_chart.py` and `chart.py`, so charts in Vietnamese and other decimal-comma reports match the text.
+- A fictional sample research report in Vietnamese: `docs/sample-research-report.pdf`.
+
+### Fixed
+
+- `chart.py` stacked bars: when every bar has the same colour (Likert items of one group), the legend now shows that colour's shades instead of greys, and value labels switch to dark text on light shades so they stay readable.
+
 ## [1.1.2] - 2026-12-04
 
 ### Fixed
@@ -54,7 +69,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - README with install steps, usage, preview images and a fictional 14-page sample report (`docs/sample-report.pdf`).
 - MIT license.
 
-[Unreleased]: https://github.com/sandevastated/system-card-report/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/sandevastated/system-card-report/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/sandevastated/system-card-report/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/sandevastated/system-card-report/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/sandevastated/system-card-report/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/sandevastated/system-card-report/compare/v1.0.1...v1.1.0

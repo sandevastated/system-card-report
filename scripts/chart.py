@@ -11,6 +11,7 @@ Keys every type shares:
   "title":    big centred title (optional)
   "series":   entity names, in the report's FIXED order; "colors" optional (same palette as bar_chart.py)
   "y_label", "x_label", "decimals", "columns" (panels per row)
+  "decimal_mark": "," for reports written with a decimal comma (default ".")
   "ref_line": {"value": 4, "label": "Neutral"}   dashed horizontal line (bars, stacked, line)
   "panels":   list of panels; each may set "title", "y_min", "y_max", "y_step" ("x_min"/"x_max" for line)
 
@@ -63,8 +64,11 @@ def tick_dec(step):
     return len(s.split(".")[1]) if "." in s else 0
 
 
+DEC_MARK = "."  # set from the spec's "decimal_mark" ("," for Vietnamese, French, German…)
+
+
 def fmt(v, d, signed=False):
-    s = f"{v:.{d}f}"
+    s = f"{v:.{d}f}".replace(".", DEC_MARK)
     return ("+" + s) if signed and v > 0 else s
 
 
@@ -72,8 +76,16 @@ def short_num(v):
     for div, suf in ((1e9, "B"), (1e6, "M"), (1e3, "k")):
         if abs(v) >= div:
             x = v / div
-            return (f"{x:.0f}" if x == int(x) else f"{x:.1f}") + suf
-    return f"{v:g}"
+            return (f"{x:.0f}" if x == int(x) else f"{x:.1f}".replace(".", DEC_MARK)) + suf
+    return f"{v:g}".replace(".", DEC_MARK)
+
+
+def luminance(hex_color):
+    """Relative luminance, 0 (black) to 1 (white)."""
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    lin = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
 
 
 def mix(hex_color, t):
@@ -282,7 +294,8 @@ def panel_stacked(spec, p, x0, y0, w, h, show_ylabel, trows):
                 y1, y2 = yv(acc + v), yv(acc)
                 s.append(f'<rect x="{cx-bw/2:.1f}" y="{y1:.1f}" width="{bw:.1f}" height="{y2-y1:.1f}" fill="{shade(l)}"/>')
                 if y2 - y1 > 8:
-                    s.append(f'<text x="{cx:.1f}" y="{(y1+y2)/2+2:.1f}" text-anchor="middle" font-size="5.6" fill="#fff">{fmt(v, d)}</text>')
+                    ink = INK if luminance(shade(l)) > 0.2 else "#fff"   # whichever contrasts more
+                    s.append(f'<text x="{cx:.1f}" y="{(y1+y2)/2+2:.1f}" text-anchor="middle" font-size="5.6" fill="{ink}">{fmt(v, d)}</text>')
                 acc += v
             s.append(f'<text x="{cx:.1f}" y="{yv(acc)-3:.1f}" text-anchor="middle" font-size="6.3" fill="{INK}">{fmt(acc, d)}</text>')
         else:
@@ -430,6 +443,8 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     spec = json.load(open(sys.argv[1], encoding="utf-8"))
+    global DEC_MARK
+    DEC_MARK = spec.get("decimal_mark", ".")
     kind = spec.get("type", "bars")
     series = spec["series"]
     colors = spec.get("colors") or PALETTE
@@ -445,7 +460,10 @@ def main():
     items = []
     if kind == "stacked":
         nl = len(spec["layers"])
-        items = [(lbl, mix("#555555", 0.62 * l / max(1, nl - 1)), "box") for l, lbl in enumerate(spec["layers"])]
+        # One colour for every bar (e.g. Likert items of one group): the legend shows that colour's shades.
+        used = {color_of(spec, i).lower() for i in range(len(series))}
+        base = used.pop() if len(used) == 1 else "#555555"
+        items = [(lbl, mix(base, 0.62 * l / max(1, nl - 1)), "box") for l, lbl in enumerate(spec["layers"])]
     elif kind == "hbar" and not isinstance(panels[0]["values"][0], list):
         if panels[0].get("overlay"):
             items = [(spec.get("series_label", series[0]), "#c9c9c9", "box"), (spec.get("overlay_label", "Subset"), "#141413", "box")]

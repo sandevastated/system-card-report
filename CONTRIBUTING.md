@@ -27,6 +27,7 @@ Please remove any confidential data from screenshots and snippets before posting
 |---|---|
 | `SKILL.md` | Claude's workflow, conflict rules or variants need to change |
 | `references/structure-and-voice.md` | the report's structure, caption formula, voice or checklist needs to change |
+| `references/research.md` | research mode or the journal manuscript variant needs to change: skeleton, statistics, quotes, citations, reporting guidelines |
 | `assets/template.html` | the look changes: CSS, or the example markup for a component |
 | `scripts/build_pdf.py` | rendering or the table of contents is wrong |
 | `scripts/bar_chart.py` | chart output is wrong or a chart option is missing |
